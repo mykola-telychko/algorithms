@@ -18,6 +18,7 @@
             color: #2D3748;
             line-height: 1.6;
             padding: 20px;
+            min-width: 0;
         }
 
         /* Header */
@@ -42,6 +43,8 @@
         nav {
             display: flex;
             gap: 30px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         nav a {
@@ -117,12 +120,20 @@
             padding: 20px;
             margin: 20px 0;
             overflow-x: auto;
+            max-width: 100%;
+            min-width: 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-gutter: stable;
+            tab-size: 4;
         }
 
         pre code {
             background: transparent;
             padding: 0;
             display: block;
+            min-width: max-content;
+            width: max-content;
+            white-space: pre;
         }
 
         /* Cards grid */
@@ -199,6 +210,10 @@
 
         /* Mobile */
         @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
             header {
                 flex-direction: column;
                 gap: 20px;
@@ -212,6 +227,8 @@
             nav {
                 flex-direction: column;
                 gap: 15px;
+                align-items: center;
+                width: 100%;
             }
 
             h1 {
@@ -225,6 +242,22 @@
             .cards-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
+            }
+
+            pre {
+                width: 100%;
+                padding: 14px 12px;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 8px;
+            }
+
+            .card-content {
+                padding: 16px;
             }
         }
     </style>
